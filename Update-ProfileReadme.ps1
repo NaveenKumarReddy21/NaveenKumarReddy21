@@ -1,11 +1,11 @@
-﻿param (
+param (
     [switch]$ForcePush
 )
 
 $RepoPath = "C:\Users\navee\Desktop\github"
 Set-Location -Path $RepoPath
 
-# 1. Sync with remote (important since your Contribution Snake workflow also commits to this repo!)
+# 1. Sync with remote
 git pull --rebase origin main
 if ($LASTEXITCODE -ne 0) {
     Write-Error "Git pull failed. Resolve conflicts manually."
@@ -13,7 +13,7 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 # 2. Fetch your 5 most recently updated public repos from GitHub API
-$ReposUri = "https://github.com" + "users/NaveenKumarReddy21/repos?sort=updated&per_page=5"
+$ReposUri = "https://github.com" + "/users/NaveenKumarReddy21/repos?sort=updated&per_page=5"
 $Repos = try {
     Invoke-RestMethod -Uri $ReposUri -Headers @{ "User-Agent" = "PowerShell" } -TimeoutSec 10
 } catch { @() }
@@ -29,12 +29,13 @@ $RepoListMarkdown = if ($Repos.Count -gt 0) {
 
 $CurrentDate = (Get-Date).ToString("dd MMM yyyy, hh:mm tt 'IST'")
 
-# 3. Inject dynamic data into your template
-$Content = Get-Content -Path "README.template.md" -Raw
+# 3. Read template explicitly as UTF-8 and write output as UTF-8 (no BOM)
+$Utf8NoBom = [System.Text.UTF8Encoding]::new($false)
+$Content = [System.IO.File]::ReadAllText("$RepoPath\README.template.md", $Utf8NoBom)
 $Content = $Content -replace "{{RECENT_REPOS}}", $RepoListMarkdown
 $Content = $Content -replace "{{LAST_UPDATED}}", $CurrentDate
 
-$Content | Set-Content -Path "README.md" -Encoding UTF8 -NoNewline
+[System.IO.File]::WriteAllText("$RepoPath\README.md", $Content, $Utf8NoBom)
 
 # 4. Commit and push only if README.md actually changed
 $GitStatus = git status --porcelain README.md
@@ -44,6 +45,6 @@ if ([string]::IsNullOrWhiteSpace($GitStatus) -and -not $ForcePush) {
 }
 
 git add README.md README.template.md Update-ProfileReadme.ps1
-git commit -m "chore: update profile README ($((Get-Date).ToString('yyyy-MM-dd')))"
+git commit -m "fix: restore UTF-8 emojis and update profile README"
 git push origin main
-Write-Host "Profile README updated successfully!" -ForegroundColor Green
+Write-Host "Profile README restored and updated successfully!" -ForegroundColor Green
