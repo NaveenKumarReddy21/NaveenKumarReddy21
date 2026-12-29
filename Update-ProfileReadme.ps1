@@ -1,4 +1,4 @@
-param (
+﻿param (
     [switch]$ForcePush
 )
 
@@ -21,7 +21,7 @@ $Repos = try {
 $RepoListMarkdown = if ($Repos.Count -gt 0) {
     ($Repos | Where-Object { $_.name -ne "NaveenKumarReddy21" } | Select-Object -First 4 | ForEach-Object {
         $Desc = if ($_.description) { $_.description } else { "Active repository" }
-        "- **[$($_.name)]($($_.html_url))** — $Desc"
+        "- **[$($_.name)]($($_.html_url))** - $Desc"
     }) -join "`n"
 } else {
     "- *Unable to fetch recent repositories right now.*"
@@ -29,7 +29,7 @@ $RepoListMarkdown = if ($Repos.Count -gt 0) {
 
 $CurrentDate = (Get-Date).ToString("dd MMM yyyy, hh:mm tt 'IST'")
 
-# 3. Read template explicitly as UTF-8 and write output as UTF-8 (no BOM)
+# 3. Read template as UTF-8 and write README.md as UTF-8 (no BOM)
 $Utf8NoBom = [System.Text.UTF8Encoding]::new($false)
 $Content = [System.IO.File]::ReadAllText("$RepoPath\README.template.md", $Utf8NoBom)
 $Content = $Content -replace "{{RECENT_REPOS}}", $RepoListMarkdown
@@ -45,6 +45,6 @@ if ([string]::IsNullOrWhiteSpace($GitStatus) -and -not $ForcePush) {
 }
 
 git add README.md README.template.md Update-ProfileReadme.ps1
-git commit -m "fix: restore UTF-8 emojis and update profile README"
+git commit -m "chore: update profile README ($((Get-Date).ToString('yyyy-MM-dd')))"
 git push origin main
-Write-Host "Profile README restored and updated successfully!" -ForegroundColor Green
+Write-Host "Profile README updated successfully!" -ForegroundColor Green
