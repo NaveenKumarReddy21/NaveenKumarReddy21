@@ -70,7 +70,7 @@
 ### 📊 GitHub Stats
 
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=NaveenKumarReddy21&show_icons=true&theme=tokyonight" />
+  <img src="https://github-readme-stats-fast.vercel.app/api?username=NaveenKumarReddy21&show_icons=true&theme=tokyonight" />
 </p>
 
 <p align="center">
@@ -84,7 +84,7 @@
 #### 🚀 Latest Active Repositories
 - *Unable to fetch recent repositories right now.*
 
-*Last automated sync: 29 Dec 2026, 03:35 PM IST*
+*Last automated sync: 29 Dec 2026, 03:38 PM IST*
 
 
 * 🔧 [Electricity from Speed Breakers Project (WIP)](https://github.com/NaveenKumarReddy21)
@@ -95,14 +95,14 @@
 
 ### 📌 Most Used Languages
 
-![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=NaveenKumarReddy21&layout=compact&theme=tokyonight)
+![Top Langs](https://github-readme-stats-fast.vercel.app/api/top-langs/?username=NaveenKumarReddy21&layout=compact&theme=tokyonight)
 
 ---
 
 ### 🏆 GitHub Trophy Wall
 
 <p align="center">
-  <img src="https://github-profile-trophy.vercel.app/?username=NaveenKumarReddy21&theme=tokyonight&margin-w=10&margin-h=10&no-bg=true" />
+  <img src="https://github-trophies.vercel.app/?username=NaveenKumarReddy21&theme=tokyonight&margin-w=10&margin-h=10&no-bg=true" />
 </p>
 
 ---
