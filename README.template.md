@@ -102,7 +102,7 @@
 ### 🏆 GitHub Trophy Wall
 
 <p align="center">
-  <img src="https://github-trophies.vercel.app/?username=NaveenKumarReddy21&theme=tokyonight&margin-w=10&margin-h=10&no-bg=true&rank=-?" />
+  <img src="https://github-trophies.vercel.app/?username=NaveenKumarReddy21&theme=tokyonight&margin-w=10&margin-h=10&no-bg=true&rank=SECRET,SSS,SS,S,AAA,AA,A,B,C" />
 </p>
 
 ---

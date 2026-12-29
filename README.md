@@ -87,7 +87,7 @@
 - **[Api_1](https://github.com/NaveenKumarReddy21/Api_1)** - Active repository
 - **[Assignment](https://github.com/NaveenKumarReddy21/Assignment)** - Active repository
 
-*Last automated sync: 29 Dec 2026, 03:42 PM IST*
+*Last automated sync: 29 Dec 2026, 03:43 PM IST*
 
 
 * 🔧 [Electricity from Speed Breakers Project (WIP)](https://github.com/NaveenKumarReddy21)
@@ -105,7 +105,7 @@
 ### 🏆 GitHub Trophy Wall
 
 <p align="center">
-  <img src="https://github-trophies.vercel.app/?username=NaveenKumarReddy21&theme=tokyonight&margin-w=10&margin-h=10&no-bg=true&rank=-?" />
+  <img src="https://github-trophies.vercel.app/?username=NaveenKumarReddy21&theme=tokyonight&margin-w=10&margin-h=10&no-bg=true&rank=SECRET,SSS,SS,S,AAA,AA,A,B,C" />
 </p>
 
 ---
