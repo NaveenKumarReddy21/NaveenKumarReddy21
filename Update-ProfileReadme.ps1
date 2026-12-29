@@ -1,0 +1,49 @@
+﻿param (
+    [switch]$ForcePush
+)
+
+$RepoPath = "C:\Users\navee\Desktop\github"
+Set-Location -Path $RepoPath
+
+# 1. Sync with remote (important since your Contribution Snake workflow also commits to this repo!)
+git pull --rebase origin main
+if ($LASTEXITCODE -ne 0) {
+    Write-Error "Git pull failed. Resolve conflicts manually."
+    exit 1
+}
+
+# 2. Fetch your 5 most recently updated public repos from GitHub API
+$ReposUri = "https://github.com" + "users/NaveenKumarReddy21/repos?sort=updated&per_page=5"
+$Repos = try {
+    Invoke-RestMethod -Uri $ReposUri -Headers @{ "User-Agent" = "PowerShell" } -TimeoutSec 10
+} catch { @() }
+
+$RepoListMarkdown = if ($Repos.Count -gt 0) {
+    ($Repos | Where-Object { $_.name -ne "NaveenKumarReddy21" } | Select-Object -First 4 | ForEach-Object {
+        $Desc = if ($_.description) { $_.description } else { "Active repository" }
+        "- **[$($_.name)]($($_.html_url))** — $Desc"
+    }) -join "`n"
+} else {
+    "- *Unable to fetch recent repositories right now.*"
+}
+
+$CurrentDate = (Get-Date).ToString("dd MMM yyyy, hh:mm tt 'IST'")
+
+# 3. Inject dynamic data into your template
+$Content = Get-Content -Path "README.template.md" -Raw
+$Content = $Content -replace "{{RECENT_REPOS}}", $RepoListMarkdown
+$Content = $Content -replace "{{LAST_UPDATED}}", $CurrentDate
+
+$Content | Set-Content -Path "README.md" -Encoding UTF8 -NoNewline
+
+# 4. Commit and push only if README.md actually changed
+$GitStatus = git status --porcelain README.md
+if ([string]::IsNullOrWhiteSpace($GitStatus) -and -not $ForcePush) {
+    Write-Host "No changes detected in README.md. Skipping commit." -ForegroundColor Yellow
+    exit 0
+}
+
+git add README.md README.template.md Update-ProfileReadme.ps1
+git commit -m "chore: update profile README ($((Get-Date).ToString('yyyy-MM-dd')))"
+git push origin main
+Write-Host "Profile README updated successfully!" -ForegroundColor Green
