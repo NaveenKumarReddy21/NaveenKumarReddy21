@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/NaveenKumarReddy21">
-    <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=1000&color=00F7FF&center=true&vCenter=true&width=600&height=60&lines=💻+Python+Full+Stack+Developer;📊+Aspiring+Data+Scientist;🌐+IoT+Enthusiast+%7C+AI+Learner;🚀+Problem+Solver+%7C+Tech+Explorer" alt="Typing SVG">
+    <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=1000&color=0969DA&center=true&vCenter=true&width=600&height=60&lines=💻+Python+Full+Stack+Developer;📊+Aspiring+Data+Scientist;🌐+IoT+Enthusiast+%7C+AI+Learner;🚀+Problem+Solver+%7C+Tech+Explorer" alt="Typing SVG">
   </a>
 </p>
 
