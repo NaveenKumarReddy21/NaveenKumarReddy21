@@ -81,6 +81,12 @@
 
 ### 🌿 Projects & Contributions
 
+#### 🚀 Latest Active Repositories
+- *Unable to fetch recent repositories right now.*
+
+*Last automated sync: 29 Dec 2026, 03:35 PM IST*
+
+
 * 🔧 [Electricity from Speed Breakers Project (WIP)](https://github.com/NaveenKumarReddy21)
 * 💻 [Python Automation Scripts](https://github.com/NaveenKumarReddy21)
 * 📊 [Data Science Case Studies (Coming Soon)]()
