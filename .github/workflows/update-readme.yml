@@ -1,0 +1,55 @@
+name: Update Profile README
+
+on:
+  schedule:
+    - cron: '30 4 1,15 * *' # Runs on the 1st and 15th of every month at 10:00 AM IST (04:30 UTC)
+  workflow_dispatch:          # Allows manual run anytime from the GitHub Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure Git
+        run: |
+          git config user.name "P Naveen Kumar Reddy"
+          git config user.email "naveenreddy.puthi@gmail.com"
+
+      - name: Update README via PowerShell
+        shell: pwsh
+        run: |
+          $UriBuilder = [System.UriBuilder]::new()
+          $UriBuilder.Scheme = "https"
+          $UriBuilder.Host = "api." + "github" + ".com"
+          $UriBuilder.Path = "users/NaveenKumarReddy21/repos"
+          $UriBuilder.Query = "sort=updated&per_page=5"
+          $Repos = Invoke-RestMethod -Uri $UriBuilder.Uri.AbsoluteUri -Headers @{ "User-Agent" = "PowerShell" }
+
+          $RepoListMarkdown = ($Repos | Where-Object { $_.name -ne "NaveenKumarReddy21" } | Select-Object -First 4 | ForEach-Object {
+              $Desc = if ($_.description) { $_.description } else { "Active repository" }
+              "- **[$($_.name)]($($_.html_url))** - $Desc"
+          }) -join "`n"
+
+          $IstZone = [System.TimeZoneInfo]::FindSystemTimeZoneById("Asia/Kolkata")
+          $CurrentDate = [System.TimeZoneInfo]::ConvertTimeFromUtc((Get-Date).ToUniversalTime(), $IstZone).ToString("dd MMM yyyy, hh:mm tt 'IST'")
+
+          $Utf8NoBom = [System.Text.UTF8Encoding]::new($false)
+          $Content = [System.IO.File]::ReadAllText("README.template.md", $Utf8NoBom)
+          $Content = $Content -replace "{{RECENT_REPOS}}", $RepoListMarkdown
+          $Content = $Content -replace "{{LAST_UPDATED}}", $CurrentDate
+          [System.IO.File]::WriteAllText("README.md", $Content, $Utf8NoBom)
+
+      - name: Commit and Push Changes
+        run: |
+          if [[ -n $(git status --porcelain README.md) ]]; then
+            git add README.md
+            git commit -m "chore: bi-weekly profile README update ($(date +'%Y-%m-%d'))"
+            git push
+          else
+            echo "No changes detected."
+          fi
