@@ -82,9 +82,12 @@
 ### 🌿 Projects & Contributions
 
 #### 🚀 Latest Active Repositories
-- *Unable to fetch recent repositories right now.*
+- **[360-images-Rotation-Updater](https://github.com/NaveenKumarReddy21/360-images-Rotation-Updater)** - A simple Python GUI tool to update all `360 images rotation` values in deeply nested `images.json` files.
+- **[Vendor-Management-System](https://github.com/NaveenKumarReddy21/Vendor-Management-System)** - A Vendor Management System  using Django and Django REST Framework. This system manages vendor profiles, tracks purchase orders, and calculates vendor performance metrics.
+- **[Api_1](https://github.com/NaveenKumarReddy21/Api_1)** - Active repository
+- **[Assignment](https://github.com/NaveenKumarReddy21/Assignment)** - Active repository
 
-*Last automated sync: 29 Dec 2026, 03:38 PM IST*
+*Last automated sync: 29 Dec 2026, 03:40 PM IST*
 
 
 * 🔧 [Electricity from Speed Breakers Project (WIP)](https://github.com/NaveenKumarReddy21)

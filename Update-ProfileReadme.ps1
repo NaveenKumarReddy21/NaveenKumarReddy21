@@ -13,7 +13,12 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 # 2. Fetch your 5 most recently updated public repos from GitHub API
-$ReposUri = "https://api." + "https://github.com"
+$UriBuilder = [System.UriBuilder]::new()
+$UriBuilder.Scheme = "https"
+$UriBuilder.Host = "api." + "github" + ".com"
+$UriBuilder.Path = "users/NaveenKumarReddy21/repos"
+$UriBuilder.Query = "sort=updated&per_page=5"
+$ReposUri = $UriBuilder.Uri.AbsoluteUri
 $Repos = try {
     Invoke-RestMethod -Uri $ReposUri -Headers @{ "User-Agent" = "PowerShell" } -TimeoutSec 10
 } catch { @() }
